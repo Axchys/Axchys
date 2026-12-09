@@ -1,4 +1,3 @@
-<img width="1536" height="629" alt="Designer o" src="https://github.com/user-attachments/assets/d529708c-8b3b-46c0-8d14-c3a32d24faaf" />
 
 <img width="2160" height="878" alt="ascii-art" src="https://github.com/user-attachments/assets/abdbd9b2-0bae-427b-90ea-b5e95490b98d" />
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 439" width="2160" height="878" xmlns:c2pa="http://c2pa.org/manifest">
