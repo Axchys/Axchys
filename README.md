@@ -1,1 +1,1 @@
-<img width="1536" height="629" alt="Designer o" src="https://github.com/user-attachments/assets/d529708c-8b3b-46c0-8d14-c3a32d24faaf" />
+<img width="1959" height="803" alt="Cão Alado no Lago dos Sonhos" src="https://github.com/user-attachments/assets/77283835-a751-47f0-8fcc-1508466dfae1" />
