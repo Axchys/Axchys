@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="130" viewBox="0 0 860 130" fill="none">
+<style>
+  .f { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+  .m { font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace; }
+</style>
+<g><rect x="0" y="0" width="860" height="116" rx="18" fill="#151a21"/><text x="28" y="64" class="m" font-size="13" font-weight="500" fill="#5f6670" text-anchor="start" >01</text><text x="76" y="40" class="m" font-size="11" font-weight="600" fill="#b8a4e3" letter-spacing="2" text-anchor="start" >DESKTOP  ·  WINUI 3</text><text x="76" y="70" class="f" font-size="22" font-weight="600" fill="#d3d7de" letter-spacing="-0.4" text-anchor="start" >Pincel</text><text x="76" y="96" class="f" font-size="14" font-weight="400" fill="#8a919b" text-anchor="start" >Visual XAML designer for WinUI 3, inspired by Blend for Visual Studio.</text><circle cx="808" cy="58.0" r="22" fill="#2a2438"/><g transform="translate(801,51.0)" stroke="#b8a4e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 14 L14 0"/><path d="M4 0 H14 V10"/></g></g></svg>
