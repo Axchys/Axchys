@@ -1,4 +1,5 @@
-<!-- Banner: keep your current banner line here, at the very top -->
+<img width="1959" height="803" alt="Cão no Lago dos Sonhos" src="https://github.com/user-attachments/assets/37814f02-f4d4-417a-8780-cb07446f8621" />
+
 <br><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-stack-dark.svg"><img src="assets/label-stack-light.svg" alt="01 Stack" width="100%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" alt="Stack" width="100%"></picture>
