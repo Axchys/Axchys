@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo Bitencourt</title>
+<meta name="claude:search" content="Personal portfolio website of a developer, in a dark, clean product-landing style with a rotating headline and an avatar. Shows automation work, desktop apps, data projects and open-source repositories, a tech stack, a career timeline and contact links. Bilingual Portuguese and English. Resembles a modern app landing page or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product landing, calm and confident, few words
+   IDEA an app's launch page: the product is Gustavo, the features are his projects
+   PICTURE a headline that rewrites itself around his avatar, then one working mock per project
+   COLOUR almost-black ground, two soft greys for surfaces and text, one blue accent from his avatar
+   TYPE Figtree for everything, system mono inside the code mocks
+   LAYOUT centred hero; alternating text-and-mock rows; repos grid; stack; timeline; contact */
+:root{color-scheme:dark;--bg:#0e0e10;--f1:#17171a;--f2:#1f1f23;--f3:#2a2a2f;--ink:#ececef;--ink2:#9d9da6;--ink3:#6c6c75;--acc:#5b93ff;--acc2:#2f6bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 20px;border-radius:999px;font:600 15px/1 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;color:var(--ink);background:var(--f2);transition:filter .15s}
+.pill:hover{filter:brightness(1.15)}.pill:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pill.pri{background:var(--ink);color:#0e0e10}
+.h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0;text-wrap:balance}
+.sub{color:var(--ink2);font-size:clamp(17px,1.6vw,20px);line-height:1.5;margin:14px 0 0;text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top .wrap{height:64px;display:flex;align-items:center;gap:10px}
+.mark{font-weight:700;font-size:16px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.top .pill{height:38px;padding:0 16px;font-size:14px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#inicio">Gustavo Bitencourt</a>
+  <button class="pill" id="lang" type="button" aria-label="Switch to English">EN</button>
+  <a class="pill pri" href="https://github.com/Axchys" target="_blank" rel="noreferrer">GitHub</a>
+</div></header>
+
+<style>
+.hero{min-height:calc(100svh - 64px);display:grid;place-items:center;text-align:center;padding-top:40px;padding-bottom:110px}
+.hl{font-size:clamp(34px,7.4vw,92px);line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0}
+.hl .l{display:block}
+.av{display:inline-block;width:.86em;height:.86em;border-radius:50%;vertical-align:-.1em;margin:0 .08em 0 .14em;background:#2f6bff center/cover;box-shadow:0 0 0 .05em var(--bg),0 0 0 .09em color-mix(in srgb,var(--acc) 55%,transparent)}
+.rot{display:inline-block;color:var(--ink2);transition:opacity .35s,transform .35s,filter .35s}
+.rot.out{opacity:0;transform:translateY(.3em);filter:blur(6px)}
+.role{color:var(--ink2);font-size:clamp(16px,1.7vw,19px);margin:28px auto 0;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.more{position:fixed;left:0;right:0;bottom:18px;margin:auto;width:max-content;z-index:30;background:color-mix(in srgb,var(--f2) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .25s}
+.more.hide{opacity:0;pointer-events:none}
+</style>
+<section class="hero wrap" id="inicio" aria-labelledby="hl">
+  <div>
+    <h1 class="hl" id="hl"><span class="l">Gustavo<span class="av" role="img" aria-label="Avatar do Gustavo" style="background-image:url(data:image/webp;base64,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)"></span><span data-i="h1a">, o dev que</span></span><span class="l"><span class="rot" id="rot">automatiza o que é manual</span></span></h1>
+    <p class="role" data-i="role">Desenvolvedor freelancer em Barreiras (BA). Transformo processos lentos e manuais em software, e estou indo para ciência de dados e IA.</p>
+    <div class="cta">
+      <a class="pill pri" href="#projetos" data-i="ctaP">Ver projetos</a>
+      <a class="pill" href="#contato" data-i="ctaC">Falar comigo</a>
+    </div>
+  </div>
+  <a class="pill more" id="more" href="#sobre"><span data-i="more">Saiba mais</span> <span aria-hidden="true">↓</span></a>
+</section>
+
+<style>
+.intro{background:var(--f1);padding:clamp(56px,8vw,104px) 0;text-align:center}
+.intro .sub{max-width:40em;margin-left:auto;margin-right:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:44px;text-align:left}
+.stat{background:var(--f2);border-radius:24px;padding:26px 24px}
+.stat b{display:block;font-size:clamp(28px,2.8vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:600}
+.stat span{display:block;color:var(--ink2);font-size:15px;margin-top:10px}
+</style>
+<section class="intro" id="sobre"><div class="wrap">
+  <h2 class="h2" data-i="iH">Feito para tirar o trabalho repetitivo do caminho</h2>
+  <p class="sub" data-i="iP">A tecnologia está comigo desde criança, ajudando meu pai a consertar notebooks e celulares. Hoje construo automações, apps para Windows e ferramentas de dados, usando IA como parceira de desenvolvimento: eu defino o produto, os requisitos e a interface, testo e refino até ficar certo.</p>
+  <div class="stats">
+    <div class="stat"><b data-i="s1b">2 dias → 3 min</b><span data-i="s1">Processo de contas a pagar, depois da automação</span></div>
+    <div class="stat"><b>11+</b><span data-i="s2">Versões da Matriz RFV, refinadas uma a uma</span></div>
+    <div class="stat"><b>105 h</b><span data-i="s3">De machine learning e ciência de dados na Alura</span></div>
+    <div class="stat"><b>18</b><span data-i="s4">Certificações e cursos concluídos</span></div>
+  </div>
+</div></section>
+
+<style>
+.row{padding:clamp(56px,7vw,96px) 0}.row.alt{background:var(--f1)}
+.row .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.row.flip .txt{order:2}
+.tag{color:var(--ink3);font-size:15px;margin:0 0 12px}
+.lnk{display:inline-flex;gap:6px;margin-top:22px;color:var(--acc);font-weight:600;font-size:16px;text-decoration:none}.lnk:hover{text-decoration:underline}
+.vis{background:var(--f2);border-radius:32px;aspect-ratio:1/1;max-height:560px;width:100%;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden;position:relative}
+.alt .vis{background:var(--f3)}
+.vis:has(.note){padding-bottom:48px}
+.note{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:var(--ink3);font-size:13px}
+@media(max-width:820px){.row .wrap{grid-template-columns:minmax(0,1fr)}.row.flip .txt{order:0}.vis{aspect-ratio:auto;min-height:340px}}
+</style>
+<div id="projetos"></div>
+
+<style>
+.flow{display:grid;gap:10px}
+.node{background:var(--bg);border-radius:18px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px}
+.node i{width:30px;height:30px;border-radius:10px;background:var(--f3);flex:none;display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--ink2)}
+.alt .node i{background:var(--f1)}
+.node.on i{background:var(--acc2);color:#fff}
+.pipe{height:26px;margin-left:32px;width:2px;background:repeating-linear-gradient(var(--acc) 0 6px,transparent 6px 12px);background-size:2px 12px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:0 12px}}
+.cmp{margin-top:12px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;color:var(--ink2)}
+.bar div{height:12px;border-radius:6px;background:var(--ink3)}
+.bar div.a{background:var(--acc);width:2.5%;min-width:6px}
+.bar b{color:var(--ink);font-weight:600;white-space:nowrap}
+</style>
+<section class="row alt"><div class="wrap">
+  <div class="txt">
+    <p class="tag" data-i="t1">No hospital · C#, Python, SQL</p>
+    <h3 class="h2" data-i="f1h">Dois dias de trabalho viraram menos de três minutos</h3>
+    <p class="sub" data-i="f1p">No Hospital Cotefi, criei a integração que busca as notas fiscais no Qive e lança tudo direto no contas a pagar. Também automatizei o lançamento das compras feitas no Mercado Livre com o cartão, com a nota fiscal anexada.</p>
+    <a class="lnk" href="https://github.com/Axchys/Pixeon_Smart_Automation" target="_blank" rel="noreferrer"><span data-i="gh">Ver no GitHub</span> →</a>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <div class="flow">
+      <div class="node"><i>XML</i><span data-i="n1">Notas fiscais no Qive</span></div>
+      <div class="pipe"></div>
+      <div class="node on"><i>⟳</i><span data-i="n2">Leitura e lançamento automáticos</span></div>
+      <div class="pipe"></div>
+      <div class="node"><i>R$</i><span data-i="n3">Contas a pagar</span></div>
+    </div>
+    <div class="cmp">
+      <div class="bar"><span data-i="b1">Antes</span><div></div><b data-i="b1v">~2 dias</b></div>
+      <div class="bar"><span data-i="b2">Agora</span><div class="a"></div><b>&lt; 3 min</b></div>
+    </div>
+  </div>
+</div></section>
+
+
+<style>
+.qp{display:grid;gap:10px}
+.qh{display:flex;align-items:baseline;justify-content:space-between;color:var(--ink2);font-size:13px}
+.qh b{color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.qc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qcol{background:var(--bg);border-radius:14px;overflow:hidden;display:grid;align-content:start}
+.qt{background:var(--f3);padding:9px 10px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+.qt span{font-size:20px}
+.qr{display:grid;grid-template-columns:3px 16px minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px 9px 8px 0;font-size:12.5px}
+.qr+.qr{box-shadow:inset 0 1px 0 var(--f2)}
+.qr s{text-decoration:none;color:var(--ink3);text-align:right;font-weight:600}
+.qr em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr b{font-weight:600;white-space:nowrap}
+.qr.at b{color:#ff8f87}.qr.at>i{background:#ff8f87}
+.qr.on>i{background:var(--acc)}.qr.on s{color:var(--acc)}
+.qr>i{align-self:stretch;border-radius:2px}
+.qe{color:var(--ink3);font-size:12.5px;padding:18px 10px;text-align:center}
+@media(max-width:520px){.qc{grid-template-columns:repeat(2,minmax(0,1fr))}.qc .qcol:last-child{display:none}}
+</style>
+<section class="row flip"><div class="wrap">
+  <div class="txt">
+    <p class="tag" data-i="t6">No hospital · C#, WinUI 3, SQL Server</p>
+    <h3 class="h2" data-i="f6h">Todas as filas de espera numa tela só</h3>
+    <p class="sub" data-i="f6p">O Painel de Filas mostra as filas do sistema do hospital ao mesmo tempo, na TV da recepção: quem está esperando, há quanto tempo, quem passou do tempo máximo e quem já está em atendimento. Com um clique, abre os pedidos médicos do paciente e avisa quando o arquivo parece ter sido enviado errado.</p>
+    <a class="lnk" href="https://github.com/Axchys/Pixeon_Smart_Automation/tree/main/Painel_filas_unificadas" target="_blank" rel="noreferrer"><span data-i="gh">Ver no GitHub</span> →</a>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <div class="qp">
+      <div class="qh"><b>14:32</b><span data-i="q0">Atualizado às 14:32:08</span></div>
+      <div class="qc">
+        <div class="qcol"><div class="qt">RAIO X<span>3</span></div>
+          <div class="qr on"><i></i><s>●</s><em>Joana R.</em><b>6 min</b></div>
+          <div class="qr at"><i></i><s>1</s><em>Caio P.</em><b>51 min</b></div>
+          <div class="qr at"><i></i><s>2</s><em>Luzia F.</em><b>37 min</b></div>
+          <div class="qr"><i></i><s>3</s><em>Rui S.</em><b>20 min</b></div></div>
+        <div class="qcol"><div class="qt">TOMOGRAFIA<span>3</span></div>
+          <div class="qr at"><i></i><s>1</s><em>Bia N.</em><b>1h 12</b></div>
+          <div class="qr"><i></i><s>2</s><em>Ana L.</em><b>44 min</b></div>
+          <div class="qr"><i></i><s>3</s><em>José T.</em><b>12 min</b></div></div>
+        <div class="qcol"><div class="qt">ULTRASSOM<span>0</span></div>
+          <div class="qe" data-i="q1">Ninguém esperando</div></div>
+      </div>
+    </div>
+    <p class="note" data-i="nt3">Ilustração com dados fictícios</p>
+  </div>
+</div></section>
+
+<style>
+.ev{display:grid;gap:10px}
+.evp{background:var(--bg);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.evp header{display:flex;justify-content:space-between;align-items:center;color:var(--ink3);font-size:12.5px}
+.evp header span{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);border-radius:999px;padding:3px 10px;font-weight:600}
+.evp .code{white-space:pre-wrap;font-size:11.5px;line-height:1.6}
+.evp .code em{font-style:normal;color:var(--acc)}
+.evd{text-align:center;color:var(--ink3);font-size:14px}
+</style>
+<section class="row alt"><div class="wrap">
+  <div class="txt">
+    <p class="tag" data-i="t7">No hospital · C#, WinUI 3, IA</p>
+    <h3 class="h2" data-i="f7h">A evolução do paciente, rascunhada pela IA</h3>
+    <p class="sub" data-i="f7p">O Evolução IA lê o prontuário, tira nome, CPF e tudo o que identifica o paciente, e pede para a IA escrever a evolução do último atendimento no formato do serviço. Também monta o histórico completo e sugere exames da lista do próprio hospital. O médico revisa tudo antes de usar.</p>
+    <a class="lnk" href="https://github.com/Axchys/Pixeon_Smart_Automation/tree/main/Resumo_paciente" target="_blank" rel="noreferrer"><span data-i="gh">Ver no GitHub</span> →</a>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <div class="ev">
+      <div class="evp"><header><span data-i="e1">Dados enviados</span><b data-i="e2" style="font-weight:500">anonimizados</b></header>
+<div class="code"><em>[PACIENTE]</em>, 58 anos · CPF <em>[CPF]</em>
+03/02 TOSSE PRODUTIVA, FEBRE, DISPNEIA
+RX TÓRAX: CONSOLIDAÇÃO EM BASE DIREITA
+LEUCO 16.400 · PCR 18 · K 3,1</div></div>
+      <div class="evd">↓ IA</div>
+      <div class="evp"><header><span data-i="e3">Evolução gerada</span><b data-i="e4" style="font-weight:500">para o médico revisar</b></header>
+<div class="code"><em>#PROBLEMAS:</em>
+P1. PNEUMONIA ADQUIRIDA NA COMUNIDADE (CID: J18.9)
+P2. HIPOCALEMIA (CID: E87.6)
+<em>#CONDUTA:</em>
+1- MANTENHO CEFTRIAXONA 1 G EV 12/12H
+2- REPOSIÇÃO DE POTÁSSIO VO</div></div>
+    </div>
+    <p class="note" data-i="nt4">Ilustração com dados fictícios</p>
+  </div>
+</div></section>
+
+<style>
+.rfv{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;height:100%;max-height:440px}
+.rfv .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:5px;position:relative;aspect-ratio:1/1;max-height:400px}
+.rfv .g span{border-radius:8px}
+.rfv .yl{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--ink3);font-size:13px;text-align:center}
+.rfv .xl{grid-column:2;color:var(--ink3);font-size:13px;text-align:center}
+.seg{position:absolute;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--bg) 82%,transparent);padding:4px 10px;border-radius:999px;white-space:nowrap}
+</style>
+<section class="row flip"><div class="wrap">
+  <div class="txt">
+    <p class="tag" data-i="t2">Freelance · C#, .NET 8, WinUI 3</p>
+    <h3 class="h2" data-i="f2h">Pacientes segmentados por recência, frequência e valor</h3>
+    <p class="sub" data-i="f2p">A Matriz RFV é um app para Windows 11 que transforma a base de um sistema de gestão hospitalar em painéis de faturamento, agenda e glosas, com módulo de promoções e recomendações por IA que preservam a privacidade. Defini o produto, os requisitos e a interface, e conduzi mais de 11 versões.</p>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <div class="rfv">
+      <div class="yl" data-i="ry">Frequência e valor →</div>
+      <div class="g" id="rfv">
+        <span class="seg" style="right:6px;top:8px" data-i="sg1">Campeões</span>
+        <span class="seg" style="left:6px;top:30%" data-i="sg2">Em risco</span>
+        <span class="seg" style="left:6px;bottom:8px" data-i="sg3">Hibernando</span>
+        <span class="seg" style="right:6px;bottom:22%" data-i="sg4">Novos</span>
+      </div>
+      <div class="xl" data-i="rx">Recência →</div>
+    </div>
+    <p class="note" data-i="nt">Ilustração com dados fictícios</p>
+  </div>
+</div></section>
+
+<style>
+.frames{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.fr{display:grid;gap:6px}
+.fr div{aspect-ratio:3/4;border-radius:8px;overflow:hidden}
+.fr div svg{width:100%;height:100%;display:block}
+.fr.best div{box-shadow:0 0 0 2px var(--acc)}
+.fr i{height:4px;border-radius:2px;background:var(--ink3);display:block}
+.fr.best i{background:var(--acc)}
+.arrow{text-align:center;color:var(--ink3);font-size:14px}
+.photo{border-radius:20px;overflow:hidden;aspect-ratio:16/10;width:78%;margin:0 auto}
+.photo svg{width:100%;height:100%;display:block}
+</style>
+<section class="row alt"><div class="wrap">
+  <div class="txt">
+    <p class="tag">Python · OpenCV</p>
+    <h3 class="h2" data-i="f3h">Fotos nítidas a partir de clipes curtos</h3>
+    <p class="sub" data-i="f3p">O Clip to Photo mede a nitidez de cada quadro, alinha os melhores e funde todos numa foto com menos ruído e sem fantasmas de movimento. Vem com um atalho para Windows que instala o que precisa sozinho.</p>
+    <a class="lnk" href="https://github.com/Axchys/Clip-to-Photo" target="_blank" rel="noreferrer"><span data-i="gh">Ver no GitHub</span> →</a>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6fe0"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
+      <symbol id="scene" viewBox="0 0 160 100"><rect width="160" height="100" fill="url(#sky)"/><circle cx="112" cy="58" r="14" fill="#ffd9a0"/><path d="M0 70 Q40 50 80 68 T160 62 V100 H0Z" fill="#2b3b6b"/><path d="M0 84 Q50 70 100 84 T160 80 V100 H0Z" fill="#17213f"/></symbol>
+    </defs></svg>
+    <div class="frames" id="frames"></div>
+    <div class="arrow" data-i="fuse">melhor quadro + vizinhos alinhados ↓</div>
+    <div class="photo"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><use href="#scene"/></svg></div>
+  </div>
+</div></section>
+
+<style>
+.paper{background:#e6e6ea;color:#2a2a2f;border-radius:14px;padding:14px;display:grid;gap:7px;font-size:11px;width:100%;max-width:420px;margin:0 auto;transform:rotate(-2deg);box-shadow:0 18px 40px -20px #000}
+.pr{display:grid;gap:6px}
+.pr.h{grid-template-columns:1.2fr .7fr 1.3fr}
+.pr.c3{grid-template-columns:2fr 1fr 1fr}
+.pr.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bx{background:#f4f4f6;border-radius:6px;padding:6px 7px;min-height:30px}
+.bx b{display:block;font-size:13px;color:#141416}
+.ln{height:5px;border-radius:3px;background:#c9c9cf;margin-top:4px}
+.bc{height:30px;display:flex;align-items:stretch;gap:0}
+.bc span{background:#141416}
+.ok{color:#1f5fe0;font-weight:700}
+</style>
+<section class="row flip"><div class="wrap">
+  <div class="txt">
+    <p class="tag">HTML · JavaScript</p>
+    <h3 class="h2" data-i="f4h">Notas fiscais legíveis, sem enviar nada para lugar nenhum</h3>
+    <p class="sub" data-i="f4p">O DANFE Viewer é um único arquivo HTML que transforma o XML da NF-e num DANFE pronto para imprimir, com o código de barras gerado do zero. Qualquer outro XML vira um documento organizado. Tudo roda no seu computador.</p>
+    <a class="lnk" href="https://github.com/Axchys/danfe-viewer" target="_blank" rel="noreferrer"><span data-i="gh">Ver no GitHub</span> →</a>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <div class="paper">
+      <div class="pr h">
+        <div class="bx"><b>Empresa Exemplo Ltda</b><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+        <div class="bx" style="text-align:center"><b>DANFE</b>Nº 000.001.234<br>Série 1</div>
+        <div class="bx"><div class="bc" id="bc"></div><div style="margin-top:4px;font-size:9px;letter-spacing:.3px">3526 1200 0000 0000 0001 5500 1000 0012 3410 0000 1234</div></div>
+      </div>
+      <div class="pr c3"><div class="bx">Destinatário<div class="ln"></div></div><div class="bx">CNPJ<div class="ln"></div></div><div class="bx">Emissão<b>10/12/2026</b></div></div>
+      <div class="pr c4"><div class="bx">Base ICMS<b>1.250,00</b></div><div class="bx">ICMS<b>225,00</b></div><div class="bx">Frete<b>0,00</b></div><div class="bx">Total<b>1.250,00</b></div></div>
+      <div class="bx"><div class="ln"></div><div class="ln"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div>
+      <div class="ok" data-i="auth">✓ Autorizada · protocolo 135260000012345</div>
+    </div>
+    <p class="note" data-i="nt2">Nota de exemplo com dados fictícios</p>
+  </div>
+</div></section>
+
+<style>
+.win{background:var(--bg);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;max-height:440px}
+.wt{display:flex;gap:6px;padding:12px 14px;align-items:center;color:var(--ink3);font-size:13px}
+.wt i{width:10px;height:10px;border-radius:50%;background:var(--f3)}
+.wb{display:grid;grid-template-columns:.8fr 1.3fr 1.2fr;gap:8px;padding:0 10px 10px;min-height:260px}
+.pn{background:var(--f1);border-radius:12px;padding:10px;font-size:12.5px;color:var(--ink2);display:grid;align-content:start;gap:6px;overflow:hidden}
+.pn .it{background:var(--f2);border-radius:7px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn .it.drag{background:var(--acc2);color:#fff}
+.cv{background:#26262b;border-radius:12px;padding:14px;display:grid;align-content:start;gap:8px}
+.cv .in{height:26px;border-radius:7px;background:#3a3a41}
+.cv .bt{height:28px;border-radius:7px;background:var(--acc2);width:55%;outline:1.5px dashed var(--acc);outline-offset:3px}
+.code{font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre;color:var(--ink2)}
+.code b{color:#7fb0ff;font-weight:400}.code u{color:#e6b673;text-decoration:none}
+@media(max-width:520px){.wb{grid-template-columns:1fr 1.4fr}.wb .pn.cd{display:none}}
+</style>
+<section class="row alt"><div class="wrap">
+  <div class="txt">
+    <p class="tag">C# · WinUI 3 · XAML</p>
+    <h3 class="h2" data-i="f5h">Um designer visual de XAML para WinUI 3</h3>
+    <p class="sub" data-i="f5p">O Pincel abre soluções WinUI 3, permite montar telas arrastando controles e editar o XAML num editor ao lado, no estilo do Blend for Visual Studio.</p>
+    <a class="lnk" href="https://github.com/Axchys/Pincel-designer-visual-XAML-para-WinUI-3" target="_blank" rel="noreferrer"><span data-i="gh">Ver no GitHub</span> →</a>
+  </div>
+  <div class="vis" aria-hidden="true">
+    <div class="win">
+      <div class="wt"><i></i><i></i><i></i><span style="margin-left:8px">Pincel — MainPage.xaml</span></div>
+      <div class="wb">
+        <div class="pn"><div class="it">Grid</div><div class="it">StackPanel</div><div class="it drag">Button</div><div class="it">TextBox</div><div class="it">ComboBox</div><div class="it">CheckBox</div></div>
+        <div class="cv"><div class="in"></div><div class="in"></div><div class="bt"></div></div>
+        <div class="pn cd"><div class="code">&lt;<b>StackPanel</b> <u>Spacing</u>="8"&gt;
+  &lt;<b>TextBox</b> <u>Header</u>="Nome"/&gt;
+  &lt;<b>TextBox</b> <u>Header</u>="Email"/&gt;
+  &lt;<b>Button</b> <u>Content</u>="Enviar"
+    <u>Style</u>="{Accent}"/&gt;
+&lt;/<b>StackPanel</b>&gt;</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sec{padding:clamp(64px,8vw,110px) 0}
+.sec .h2{text-align:center}.sec>.wrap>.sub{text-align:center;max-width:36em;margin-left:auto;margin-right:auto}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:40px}
+.repo{background:var(--f1);border-radius:24px;padding:22px 22px 20px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:background .15s}
+.repo:hover{background:var(--f2)}
+.repo h4{margin:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.repo p{margin:0;color:var(--ink2);font-size:15px;line-height:1.5;flex:1}
+.repo small{color:var(--ink3);font-size:14px;display:flex;gap:14px;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.src{text-align:center;color:var(--ink3);font-size:14px;margin-top:18px}
+</style>
+<section class="sec" id="github"><div class="wrap">
+  <h2 class="h2" data-i="gH">Direto do GitHub</h2>
+  <p class="sub" data-i="gP">Projetos públicos, com código, README e instruções para rodar.</p>
+  <div class="repos" id="repos"></div>
+  <p class="src" id="src"></p>
+</div></section>
+
+<style>
+.stackg{display:grid;gap:22px;margin-top:40px;max-width:900px;margin-left:auto;margin-right:auto}
+.sg{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;align-items:start}
+.sg h4{margin:9px 0 0;font-size:15px;font-weight:500;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--f2);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500}
+@media(max-width:600px){.sg{grid-template-columns:minmax(0,1fr);gap:8px}.sg h4{margin:0}}
+</style>
+<section class="sec intro" style="text-align:left"><div class="wrap">
+  <h2 class="h2" style="text-align:center" data-i="kH">Ferramentas do dia a dia</h2>
+  <div class="stackg" id="stack"></div>
+</div></section>
+
+<style>
+.tl{max-width:860px;margin:44px auto 0;display:grid;gap:12px}
+.ti{display:grid;grid-template-columns:10em minmax(0,1fr);gap:20px;background:var(--f1);border-radius:24px;padding:24px 26px}
+.ti time{color:var(--ink3);font-size:15px;white-space:nowrap;padding-top:2px}
+.ti h4{margin:0;font-size:19px;font-weight:600}
+.ti p{margin:6px 0 0;color:var(--ink2);font-size:16px}
+@media(max-width:600px){.ti{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="sec" id="trajetoria"><div class="wrap">
+  <h2 class="h2" data-i="jH">Trajetória</h2>
+  <div class="tl">
+    <div class="ti"><time data-i="j2d">mar 2026 – hoje</time><div><h4 data-i="j2h">Freelancer</h4><p data-i="j2p">Sites para pequenos negócios e profissionais, a Matriz RFV e ferramentas sob medida, como o Clip to Photo.</p></div></div>
+    <div class="ti"><time data-i="j1d">mai 2025 – dez 2026</time><div><h4 data-i="j1h">Estagiário de TI · Hospital Cotefi</h4><p data-i="j1p">Automações financeiras, painel em tempo real das filas de espera, a evolução médica rascunhada por IA, acompanhamento de chamados e a reestruturação da rede corporativa com autenticação RADIUS.</p></div></div>
+    <div class="ti"><time data-i="j3d">set 2025 – mai 2026</time><div><h4 data-i="j3h">Machine Learning e Ciência de Dados · Alura</h4><p data-i="j3p">Classificação, regressão, clusterização, NLP com LLMs e deep learning com Keras e PyTorch.</p></div></div>
+    <div class="ti"><time>2024 – 2026</time><div><h4 data-i="j4h">Técnico em Informática · CETEP-BRG</h4><p data-i="j4p">Programação, bancos de dados e redes. No TCC, pesquisamos golpes digitais por engenharia social e criamos uma plataforma de conscientização.</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--f1);text-align:center;padding:clamp(80px,10vw,140px) 0}
+.end .sub{max-width:32em;margin-left:auto;margin-right:auto}
+.mail{margin-top:22px;color:var(--ink2);font-size:16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.mail button{height:36px;font-size:14px;padding:0 14px}
+footer{padding:28px 0 36px;color:var(--ink3);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<section class="end" id="contato"><div class="wrap">
+  <h2 class="h2" data-i="cH">Vamos conversar?</h2>
+  <p class="sub" data-i="cP">Aberto a estágios e vagas júnior em software, dados e IA, no Brasil ou fora.</p>
+  <div class="cta">
+    <a class="pill pri" href="https://www.linkedin.com/in/gustavo-soares-bitencourt/" target="_blank" rel="noreferrer">LinkedIn</a>
+    <a class="pill" href="https://github.com/Axchys" target="_blank" rel="noreferrer">GitHub</a>
+  </div>
+  <div class="mail"><a href="mailto:gsb200921@gmail.com">gsb200921@gmail.com</a><button class="pill" id="copy" type="button" data-i="cp">Copiar email</button></div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Gustavo Bitencourt</span><span><a href="https://axchys.com.br" target="_blank" rel="noreferrer">axchys.com.br</a></span></div></footer>
+
+<script>
+{
+const EN={h1a:", the dev who",role:"Freelance developer in Barreiras, Brazil. I turn slow, manual processes into software, and I'm heading into data science and AI.",ctaP:"See projects",ctaC:"Get in touch",more:"Learn more",
+iH:"Built to get repetitive work out of the way",iP:"Technology has been with me since I was a kid, helping my dad repair laptops and phones. Today I build automations, Windows apps and data tools, with AI as a development partner: I define the product, the requirements and the interface, then test and refine until it's right.",
+s1b:"2 days → 3 min",s1:"Accounts payable process, after the automation",s2:"Versions of Matriz RFV, refined one by one",s3:"Of machine learning and data science at Alura",s4:"Certifications and courses completed",
+t1:"At the hospital · C#, Python, SQL",f1h:"Two days of work became under three minutes",f1p:"At Hospital Cotefi I built the integration that pulls invoices from Qive and posts them straight into accounts payable. I also automated posting the Mercado Livre purchases paid by card, with the invoice attached.",
+t6:"At the hospital · C#, WinUI 3, SQL Server",f6h:"Every waiting queue on one screen",f6p:"The Queue Board shows the hospital system's queues side by side on the reception TV: who is waiting, for how long, who is past the time limit and who is already being seen. One click opens the patient's medical orders and flags files that look like they were uploaded by mistake.",q0:"Updated at 14:32:08",q1:"No one waiting",nt3:"Illustration with fictitious data",
+t7:"At the hospital · C#, WinUI 3, AI",f7h:"Patient progress notes, drafted by AI",f7p:"Evolução IA reads the medical record, strips the name, ID numbers and anything else that identifies the patient, and asks the AI to write the progress note for the latest visit in the team's own format. It also builds the full history and suggests tests from the hospital's own list. The doctor reviews everything before using it.",e1:"Data sent",e2:"anonymized",e3:"Generated note",e4:"for the doctor to review",nt4:"Illustration with fictitious data",
+n1:"Invoices in Qive",n2:"Automatic reading and posting",n3:"Accounts payable",b1:"Before",b1v:"~2 days",b2:"Now",
+t2:"Freelance · C#, .NET 8, WinUI 3",f2h:"Patients segmented by recency, frequency and value",f2p:"Matriz RFV is a Windows 11 app that turns a hospital management database into dashboards for billing, scheduling and insurance denials, with a promotions module and privacy-safe AI recommendations. I defined the product, the requirements and the interface, and led it through more than 11 versions.",
+ry:"Frequency and value →",rx:"Recency →",sg1:"Champions",sg2:"At risk",sg3:"Hibernating",sg4:"New",nt:"Illustration with fictitious data",
+f3h:"Sharp photos from short clips",f3p:"Clip to Photo scores the sharpness of every frame, aligns the best ones and fuses them into a photo with less noise and no motion ghosts. It ships with a Windows launcher that installs what it needs by itself.",gh:"View on GitHub",fuse:"best frame + aligned neighbours ↓",
+f4h:"Readable invoices, without uploading anything",f4p:"DANFE Viewer is a single HTML file that turns Brazilian NF-e XML into a printable DANFE, with a barcode generated from scratch. Any other XML becomes a tidy document. Everything runs on your own computer.",auth:"✓ Authorized · protocol 135260000012345",nt2:"Sample invoice with fictitious data",
+f5h:"A visual XAML designer for WinUI 3",f5p:"Pincel opens WinUI 3 solutions, lets you lay out screens by dragging controls and edit the XAML side by side, in the style of Blend for Visual Studio.",
+gH:"Straight from GitHub",gP:"Public projects, with code, a README and instructions to run them.",kH:"Everyday tools",
+jH:"Journey",j1d:"May 2025 – Dec 2026",j1h:"IT Intern · Hospital Cotefi",j1p:"Financial automations, a real-time board for the waiting queues, AI-drafted progress notes for doctors, ticket tracking and a redesign of the corporate network with RADIUS authentication.",
+j2d:"Mar 2026 – now",j2h:"Freelancer",j2p:"Websites for small businesses and professionals, Matriz RFV and custom tools such as Clip to Photo.",j3d:"Sep 2025 – May 2026",j3h:"Machine Learning & Data Science · Alura",j3p:"Classification, regression, clustering, NLP with LLMs and deep learning with Keras and PyTorch.",
+j4h:"IT Technical Diploma · CETEP-BRG",j4p:"Programming, databases and networks. For our final project we researched social-engineering scams and built an awareness platform.",
+cH:"Let's talk?",cP:"Open to internships and junior roles in software, data and AI, in Brazil or abroad.",cp:"Copy email"};
+const ROT={pt:["automatiza o que é manual","transforma dados em decisões","cria apps para Windows","constrói com IA","resolve de verdade"],en:["automates the manual stuff","turns data into decisions","builds Windows apps","builds with AI","gets things done"]};
+const STACK=[["Linguagens","Languages",["C#","Python","SQL","JavaScript"]],["Frameworks","Frameworks",[".NET","WinUI 3","Node.js","Pandas","Scikit-Learn","PyTorch","LLM APIs"]],["Dados","Data",["SQL Server","MySQL","PostgreSQL","MongoDB"]],["Ferramentas","Tools",["Git","Docker","GitLab","Zabbix","Power Automate"]]];
+const REPOS=[{name:"Pixeon_Smart_Automation",lang:"C#",pt:"Automação para hospitais que usam o Pixeon Smart: NF-e na Tesouraria, filas de espera na TV da recepção e evolução médica com IA.",en:"Automation tools for hospitals running Pixeon Smart: invoices into Treasury, waiting queues on the reception TV and AI-drafted progress notes."},
+{name:"Clip-to-Photo",lang:"Python",pt:"Transforma clipes curtos da câmera em fotos nítidas, escolhendo e combinando os quadros mais nítidos.",en:"Turns short camera clips into sharp still photos by selecting and combining the clearest frames."},
+{name:"danfe-viewer",lang:"HTML",pt:"Visualizador em um único HTML que mostra o XML da NF-e como DANFE pronto para imprimir. Roda 100% local.",en:"Single-file HTML viewer that renders NF-e XML as a printable DANFE. Runs 100% locally."},
+{name:"Pincel-designer-visual-XAML-para-WinUI-3",lang:"C#",pt:"Designer visual de XAML para WinUI 3, no estilo do Blend for Visual Studio.",en:"Visual XAML designer for WinUI 3, in the style of Blend for Visual Studio."}];
+const COLORS={Python:"#4b8bbe","C#":"#68217a",HTML:"#e34c26",JavaScript:"#f1e05a",CSS:"#563d7c"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PT={};document.querySelectorAll("[data-i]").forEach(e=>{PT[e.dataset.i]=e.textContent});
+let lang="pt",live=null,ri=0;
+const rot=document.getElementById("rot");
+function renderStack(){document.getElementById("stack").innerHTML=STACK.map(g=>`<div class="sg"><h4>${lang==="pt"?g[0]:g[1]}</h4><div class="chips">${g[2].map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div></div>`).join("")}
+function renderRepos(){
+  const list=live||REPOS.map(r=>({name:r.name,lang:r.lang,desc:r[lang],stars:null,url:"https://github.com/Axchys/"+r.name}));
+  document.getElementById("repos").innerHTML=list.map(r=>`<a class="repo" href="${esc(r.url)}" target="_blank" rel="noreferrer"><h4>${esc(r.name.replace(/[-_]/g," "))}</h4><p>${esc(r.desc||"")}</p><small>${r.lang?`<span><span class="dot" style="background:${COLORS[r.lang]||"#8b8b95"}"></span>${esc(r.lang)}</span>`:""}${r.stars?`<span>★ ${esc(r.stars)}</span>`:""}<span style="margin-left:auto">GitHub →</span></small></a>`).join("");
+  document.getElementById("src").textContent=live?(lang==="pt"?"Atualizado automaticamente pela API do GitHub.":"Updated automatically from the GitHub API."):"";
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l==="pt"?"pt-BR":"en";
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;e.textContent=l==="en"&&EN[k]!=null?EN[k]:PT[k]});
+  const b=document.getElementById("lang");b.textContent=l==="pt"?"EN":"PT";b.setAttribute("aria-label",l==="pt"?"Switch to English":"Mudar para português");
+  ri=0;rot.textContent=ROT[l][0];renderStack();renderRepos();
+  try{localStorage.setItem("gb-lang",l)}catch(e){}
+}
+document.getElementById("lang").addEventListener("click",()=>setLang(lang==="pt"?"en":"pt"));
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(()=>{rot.classList.add("out");setTimeout(()=>{ri=(ri+1)%ROT[lang].length;rot.textContent=ROT[lang][ri];rot.classList.remove("out")},350)},2800)}
+const g=document.getElementById("rfv");let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;let cells="";
+for(let y=0;y<5;y++)for(let x=0;x<5;x++){const v=Math.min(1,Math.max(.08,((x+(4-y))/8)*.85+rnd()*.2));cells+=`<span style="background:color-mix(in srgb,var(--acc2) ${Math.round(v*100)}%,var(--f1))"></span>`}
+g.insertAdjacentHTML("afterbegin",cells);
+const blur=[3.5,2.2,1.2,0,.8,1.8,3],sharp=[30,52,74,100,84,58,36];
+document.getElementById("frames").innerHTML=blur.map((b,i)=>`<div class="fr${i===3?" best":""}"><div><svg viewBox="40 0 80 100" preserveAspectRatio="xMidYMid slice" style="filter:blur(${b}px)"><use href="#scene"/></svg></div><i style="width:${sharp[i]}%"></i></div>`).join("");
+let bars="";seed=42;for(let i=0;i<46;i++){bars+=`<span style="flex:${1+Math.floor(rnd()*3)}"></span><i style="flex:${1+Math.floor(rnd()*2)}"></i>`}
+document.getElementById("bc").innerHTML=bars;
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("gsb200921@gmail.com");b.textContent=lang==="pt"?"Copiado":"Copied"}catch(err){b.textContent=lang==="pt"?"Selecione o email ao lado":"Select the email"}setTimeout(()=>{b.textContent=lang==="pt"?PT.cp:EN.cp},2200)});
+const more=document.getElementById("more");addEventListener("scroll",()=>more.classList.toggle("hide",scrollY>200),{passive:true});
+try{const s=localStorage.getItem("gb-lang");setLang(s==="en"?"en":"pt")}catch(e){setLang("pt")}
+fetch("https://api.github.com/users/Axchys/repos?per_page=100&sort=pushed").then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+  const keep=d.filter(r=>!r.fork&&r.description&&r.name.toLowerCase()!=="axchys");if(!keep.length)return;
+  live=keep.sort((a,b)=>b.stargazers_count-a.stargazers_count||new Date(b.pushed_at)-new Date(a.pushed_at)).map(r=>({name:r.name,lang:r.language,desc:r.description,stars:r.stargazers_count||null,url:r.html_url}));renderRepos();
+}).catch(()=>{});
+}
+</script>
+<style>.fr i{font-style:normal}</style>
+</body>
+</html>
